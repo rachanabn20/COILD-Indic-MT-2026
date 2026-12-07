@@ -1,162 +1,233 @@
-# COILD-INDIC-MT 2026: Direct Neural Machine Translation for Indian Languages
+# COILD-INDIC-MT 2026
+## Bridging Indian Languages Through Direct Neural Translation
 
-This repository contains the experimental pipeline developed by **TokenX** for the **COILD-INDIC-MT 2026 Shared Task at ICON 2026**. The work investigates direct neural machine translation between neighbouring Indian languages across six bidirectional language pairs, covering twelve translation directions.
+**A dual-track exploration of low-resource Indic machine translation | ICON 2026**
 
-The central objective is to develop Indic-to-Indic translation systems without relying on an intermediate pivot language such as English or Hindi. Two complementary approaches were explored: a constrained neural translation system trained from scratch and an open-track system built around a pretrained Indic machine translation model.
-
-**Team:** TokenX  
-**System description paper:** *TokenX: Neural Machine Translation for Low-Resource Indian Languages*  
-**Paper ID:** 508  
-**Shared Task:** COILD-INDIC-MT, ICON 2026
-
----
-
-## 1. Shared Task Overview
-
-COILD-INDIC-MT focuses on direct translation between six bidirectional language pairs:
-
-| No. | Language Pair | Language Family |
-|:---:|---|---|
-| 1 | Assamese ↔ Bodo | Indo-Aryan ↔ Tibeto-Burman |
-| 2 | Kannada ↔ Malayalam | Dravidian |
-| 3 | Bengali ↔ Odia | Indo-Aryan |
-| 4 | Gujarati ↔ Marathi | Indo-Aryan |
-| 5 | Dogri ↔ Punjabi | Indo-Aryan |
-| 6 | Urdu ↔ Sindhi | Indo-Aryan |
-
-The task covers twelve translation directions and multiple writing systems, presenting challenges associated with limited parallel data, morphological variation, script diversity, and differences in lexical and syntactic structure.
-
-The organizers provide training and development data for all language pairs. The test set contains source sentences, while the corresponding reference translations remain hidden for final evaluation.
-
-For the complete task description, language-pair definitions, and dataset information, refer to the [official COILD-INDIC-MT website](https://coildsharedtask.github.io/home/).
+<p align="center">
+  <strong>TokenX</strong><br>
+  Primary Track: Rank 2 Overall &nbsp;|&nbsp; Open Track: Rank 5 Overall
+</p>
 
 ---
 
-## 2. System Design
+## Beyond English-Centric Translation
 
-The TokenX submission explores two complementary approaches under the shared task's two evaluation tracks.
+India's linguistic diversity presents a distinctive challenge for machine translation. While translation involving English has received considerable research attention, direct translation between Indian languages remains difficult, particularly when parallel resources are limited.
 
-### Track 1: Primary (Constrained)
+**COILD-INDIC-MT 2026** addresses this challenge through direct Indic-to-Indic translation across six language pairs and twelve translation directions.
 
-The constrained track requires systems to be developed from scratch using only the data released by the organizers. No pretrained translation models or external training resources are permitted.
+This repository presents the systems developed by **TokenX** for the shared task at ICON 2026. Rather than relying on a single modelling strategy, our work investigates two complementary approaches:
 
-The approach uses a **BART-based encoder-decoder architecture trained from scratch**, with SentencePiece tokenization adapted to the language pairs.
+- **Learning from the ground up:** a BART-based encoder-decoder model trained from scratch under the constrained track.
+- **Building on pretrained linguistic knowledge:** an IndicTrans2-based translation system developed under the open track.
 
-The experimental configurations investigate:
+The two tracks provide an opportunity to examine how data constraints, model initialization, tokenization, and decoding strategies influence translation across Indian languages.
 
-- Unigram and BPE-based SentencePiece tokenization.
-- Different vocabulary sizes.
-- Encoder-decoder configurations with varied model dimensions.
-- Training configurations involving learning rate, dropout, and regularization.
-- Validation-based checkpoint selection and early stopping.
+---
+
+## 01. The Translation Landscape
+
+The shared task covers six bidirectional language pairs:
+
+| Language Pair | Translation Directions |
+|---|---|
+| Assamese ↔ Bodo | Assamese → Bodo, Bodo → Assamese |
+| Kannada ↔ Malayalam | Kannada → Malayalam, Malayalam → Kannada |
+| Bengali ↔ Odia | Bengali → Odia, Odia → Bengali |
+| Gujarati ↔ Marathi | Gujarati → Marathi, Marathi → Gujarati |
+| Dogri ↔ Punjabi | Dogri → Punjabi, Punjabi → Dogri |
+| Urdu ↔ Sindhi | Urdu → Sindhi, Sindhi → Urdu |
+
+These language pairs introduce challenges involving script variation, morphological complexity, lexical differences, limited parallel resources, and direction-dependent translation quality.
+
+For the official task definition and dataset information, visit the [COILD-INDIC-MT website](https://coildsharedtask.github.io/home/).
+
+---
+
+## 02. Two Tracks, Two Learning Paradigms
+
+Our participation explores two distinct approaches to the same multilingual translation problem.
+
+<details>
+<summary><strong>Track A | Primary: Learning Without Pretrained Translation Models</strong></summary>
+
+The Primary track follows the constrained setting, in which the translation model is trained from scratch using the data permitted by the organizers.
+
+**Core architecture:** BART-based encoder-decoder model  
+**Tokenization:** SentencePiece
+
+The experiments investigate:
+
+- SentencePiece tokenization configurations, including vocabulary-size variations.
+- BART-based encoder-decoder configurations.
+- Model capacity and training hyperparameters.
+- Learning-rate scheduling and regularization.
+- Validation-based checkpoint selection.
 - Beam-search decoding and length-penalty tuning.
 
-The implementation includes multiple scratch-model configurations to examine the effect of tokenization and model capacity under the constrained-data setting.
+The objective is to investigate how a translation model can learn direct mappings between Indic languages when pretrained translation knowledge is unavailable.
 
-### Track 2: Open (Unconstrained)
+</details>
 
-The open track permits the use of publicly available pretrained models and additional resources.
+<details>
+<summary><strong>Track B | Open: Adapting Pretrained Multilingual Knowledge</strong></summary>
 
-The primary model family explored in this track is **IndicTrans2-Indic-Indic 320M**. The pipeline also includes support for NLLB-200 Distilled 600M and LoRA-based experimentation.
+The Open track allows pretrained models and additional permitted resources.
 
-The principal configurations include:
+**Primary model family:** IndicTrans2-Indic-Indic 320M
 
-- Fine-tuning IndicTrans2-Indic-Indic 320M.
-- Comparing standard and tuned training configurations.
-- Exploring pretrained-model adaptation strategies.
+The experimental pipeline also includes NLLB-200 Distilled 600M and LoRA-based experimentation.
+
+The principal investigations include:
+
+- Fine-tuning pretrained Indic translation models.
+- Comparing model configurations and training strategies.
+- Adapting pretrained representations to individual translation directions.
 - Generating multiple translation candidates through beam search.
-- Evaluating candidate-level ensemble strategies.
+- Exploring candidate-level ensemble selection.
 
 The submitted open-track systems primarily use IndicTrans2-320M configurations.
 
+</details>
+
 ---
 
-## 3. Translation Pipeline
+## 03. From Parallel Sentences to Translated Output
 
-The implementation is organized as a modular pipeline covering data preparation, model training, validation, decoding, and submission generation.
+The implementation follows a modular workflow, connecting data preparation, model development, translation generation, and evaluation.
 
-### 3.1 Data Preparation
+```text
+           ORGANIZER-PROVIDED PARALLEL DATA
+                         |
+                         v
+               DATA PREPARATION
+          Unicode normalization and cleaning
+          Length filtering and deduplication
+                         |
+                         v
+             LANGUAGE-PAIR PREPARATION
+             Twelve translation directions
+                         |
+              +----------+----------+
+              |                     |
+              v                     v
+       PRIMARY TRACK            OPEN TRACK
+       BART from scratch        IndicTrans2
+       SentencePiece            Pretrained models
+              |                     |
+              v                     v
+         MODEL TRAINING        MODEL ADAPTATION
+              |                     |
+              +----------+----------+
+                         |
+                         v
+                 TRANSLATION DECODING
+                  Beam search and tuning
+                         |
+                         v
+             CANDIDATE GENERATION
+                         |
+                         v
+            CANDIDATE SELECTION
+             MBR-based experimentation
+                         |
+                         v
+                 EVALUATION
+             BLEU | chrF | chrF++ | TER
+                         |
+                         v
+               SUBMISSION GENERATION
+```
 
-The pipeline loads the organizer-provided parallel data and prepares it independently for each language pair.
+### 3.1 Data preparation
 
-The preprocessing operations include:
+Parallel sentence pairs are prepared independently for each language pair and translation direction.
 
-1. Unicode NFC normalization.
-2. Removal of control characters and redundant whitespace.
-3. Handling of empty or invalid text entries.
-4. Filtering of examples containing replacement characters.
-5. Removal of examples without valid alphabetic content.
-6. Filtering of extreme source-target length ratios.
-7. Removal of excessively long sentence pairs.
-8. Duplicate parallel-pair removal.
+The preprocessing pipeline includes:
 
-The data preparation stage also identifies the observed writing system for each language. This is particularly relevant for languages such as Sindhi, for which script selection affects language-code handling during model inference.
+- Unicode NFC normalization.
+- Control-character and redundant-whitespace handling.
+- Empty and invalid text filtering.
+- Replacement-character detection.
+- Alphabetic-content validation.
+- Extreme source-target length-ratio filtering.
+- Excessively long sentence-pair filtering.
+- Duplicate parallel-pair removal.
 
-### 3.2 Training and Validation
+Script-sensitive processing is considered where the language representation requires it.
 
-Training examples are prepared separately for each translation direction. The pipeline creates internal training, early-stopping, calibration, and held-out validation subsets.
+### 3.2 Model development
 
-Model selection is performed using validation performance. The test references are not available to the system during development.
+Each translation direction is handled through the corresponding model configuration and data preparation procedure.
 
-The training implementation includes:
+The training pipeline supports:
 
-- Reproducible random seed configuration.
-- Gradient accumulation and mixed-precision computation where supported.
+- Reproducible random seeds.
+- Mixed-precision computation where supported.
+- Gradient accumulation.
 - Learning-rate scheduling.
 - Gradient checkpointing where applicable.
 - Checkpoint saving and resumption.
 - Early stopping.
-- GPU memory management and batch-size handling.
+- GPU memory management.
 
-### 3.3 Translation and Decoding
+Validation results guide model selection and configuration decisions.
 
-The inference pipeline generates translation candidates using beam search. It supports configurable beam sizes, multiple candidate outputs, and length-penalty settings.
+### 3.3 Decoding and candidate selection
 
-For the constrained track, length-penalty tuning is included in the validation workflow. For the open track, the model-specific decoding and post-processing procedures are applied before submission generation.
+Beam search is used to generate translation hypotheses, with configurable beam sizes and length penalties.
 
-### 3.4 Candidate Selection and Ensembling
+Beyond selecting a single model output, the implementation explores candidate-level selection. Candidate translations from selected systems are pooled and evaluated using a Minimum Bayes Risk (MBR) selection strategy based on sentence-level chrF similarity.
 
-The pipeline evaluates individual model outputs and explores candidate-level ensemble selection.
-
-For ensemble construction, candidate translations from selected systems are pooled. The implementation combines model-based candidate scores with Minimum Bayes Risk (MBR) selection using sentence-level chrF similarity.
-
-The resulting candidate-selection strategy is evaluated on the calibration and held-out development subsets before being used to prepare submission runs.
+This provides an additional mechanism for comparing alternative translations rather than relying exclusively on one model's highest-scoring hypothesis.
 
 ---
 
-## 4. Evaluation
+## 04. Evaluation: Measuring Translation Quality
 
-The pipeline supports the following machine translation evaluation metrics:
+Translation quality is examined using complementary evaluation metrics.
 
-| Metric | Purpose |
+| Metric | Evaluation perspective |
 |---|---|
-| BLEU | Measures n-gram precision with a brevity penalty. |
-| chrF | Evaluates character n-gram similarity. |
-| chrF++ | Extends character-based evaluation with word-level information. |
-| TER | Estimates the number of edits required to transform a hypothesis into a reference. |
+| BLEU | N-gram precision with a brevity penalty |
+| chrF | Character n-gram similarity |
+| chrF++ | Character and word-level similarity |
+| TER | Translation edit distance |
 
-The notebook records individual experiment results, direction-wise evaluation matrices, pair-level averages, and primary-run summaries.
+The notebook supports direction-wise evaluation, pair-level summaries, experiment comparisons, and submission preparation.
 
-**Important:** Development-set metrics generated by the notebook are internal evaluation results. They should not be interpreted as official test-set scores.
-
----
-
-## 5. Shared Task Results
-
-TokenX participated in both evaluation tracks.
-
-| Track | System approach | Overall result |
-|---|---|---|
-| Primary (Constrained) | BART-based model trained from scratch with SentencePiece tokenization | **Rank 2 overall** |
-| Open (Unconstrained) | IndicTrans2-320M-based translation systems | **Rank 5 overall** |
-
-In the Primary track, TokenX achieved first place in four translation directions and second place in the remaining eight directions.
-
-These rankings refer to the official shared-task results. For the complete leaderboard and direction-wise rankings, consult the [official results page](https://coildsharedtask.github.io/home/).
+**Evaluation protocol:** Internal development metrics are used for experimentation and model selection. Official shared-task results are reported separately in the results section.
 
 ---
 
-## 6. Repository Structure
+## 05. Shared Task Performance
+
+<box>
+  <title size="2xl" color="success" tabularNums>Rank 2</title>
+  **Primary Track | Overall**
+  <text color="secondary" size="sm">First place in four translation directions and second place in the remaining eight.</text>
+  <divider color="subtle"/>
+  <title size="2xl" color="success" tabularNums>Rank 5</title>
+  **Open Track | Overall**
+  <text color="secondary" size="sm">IndicTrans2-based translation systems.</text>
+</box>
+
+| Evaluation Track | Main Approach | Official Overall Rank |
+|---|---|:---:|
+| Primary | BART trained from scratch with SentencePiece | **2** |
+| Open | IndicTrans2-320M-based systems | **5** |
+
+The Primary track result demonstrates the effectiveness of a from-scratch approach within the constrained shared-task setting. Its direction-wise performance includes four first-place and eight second-place finishes.
+
+The Open track explores the use of pretrained Indic translation representations for direct translation across the participating language pairs.
+
+For the official leaderboard and complete shared-task results, refer to the [organizers' website](https://coildsharedtask.github.io/home/).
+
+*The rankings above refer to the official shared-task results, not internal validation scores.*
+
+---
+
+## 06. Repository at a Glance
 
 ```text
 COILD-Indic-MT-2026/
@@ -166,26 +237,23 @@ COILD-Indic-MT-2026/
 └── coild_pipeline_v2.ipynb
 ```
 
-| File | Description |
+| Component | Role |
 |---|---|
-| `coild_pipeline_v2.ipynb` | Main implementation containing data preparation, model configurations, training, validation, decoding, candidate selection, and submission generation. |
-| `README.md` | Project overview, methodology, evaluation approach, and shared-task results. |
+| `coild_pipeline_v2.ipynb` | Main experimental notebook covering data preparation, model configurations, training, validation, decoding, candidate selection, and submission generation. |
+| `README.md` | Project documentation and system overview. |
 
-The notebook contains the main experimental workflow for both evaluation tracks.
+The notebook is the primary implementation artifact for the experiments described here.
 
 ---
 
-## 7. Reproducibility and Execution
+## 07. Reproducing the Experiments
 
-### Requirements
+### Environment and dependencies
 
-The implementation uses Python and the PyTorch-based machine learning ecosystem.
+The implementation is based on the Python and PyTorch ecosystem, with the following principal libraries:
 
-The principal dependencies include:
-
-- Python
 - PyTorch
-- Transformers
+- Hugging Face Transformers
 - Hugging Face Datasets
 - SentencePiece
 - IndicTransToolkit
@@ -195,68 +263,79 @@ The principal dependencies include:
 - PyArrow
 - tqdm
 
-The notebook records the execution environment and software versions as part of its reproducibility workflow.
+### Execution workflow
 
-### Execution
-
-1. Clone the repository.
+1. Clone this repository.
 2. Open `coild_pipeline_v2.ipynb` in Jupyter Notebook or Google Colab.
 3. Install the required dependencies.
-4. Obtain the organizer-provided datasets through the official registration and access procedure.
-5. Configure the local dataset paths.
-6. Select the required evaluation track and language pairs.
-7. Execute the notebook cells in sequence.
-8. Inspect the validation results and generated submission files.
+4. Obtain the official shared-task datasets through the organizers' prescribed access procedure.
+5. Configure the dataset and output paths.
+6. Select the intended evaluation track and translation directions.
+7. Execute the corresponding notebook sections.
+8. Review the validation outputs and generated submission files.
 
-The dataset is not redistributed in this repository. Access to the official data is subject to the organizers' registration and data usage policy.
+The training data is not redistributed through this repository. Users should obtain it from the official shared-task source and follow the applicable usage conditions.
 
-**Track-specific resource restrictions must be maintained during reproduction.** The constrained track must use only organizer-provided data and models trained from scratch. External pretrained models or additional datasets belong exclusively to the open track.
-
----
-
-## 8. Limitations and Considerations
-
-The experiments address several practical challenges in low-resource Indic machine translation:
-
-- Limited parallel training examples for certain language pairs.
-- Differences in script representation and tokenizer coverage.
-- Variation in linguistic relatedness across language pairs.
-- Computational constraints when training models from scratch.
-- Differences in pretrained-model support across languages.
-- Translation quality variation between directions within the same language pair.
-
-The performance of a translation system may vary substantially across language pairs. Consequently, aggregate results should be considered alongside direction-wise evaluation.
+**Track compliance is essential:** the Primary track must remain within the organizers' constrained data and model requirements. Pretrained models and additional resources are used only in the Open track.
 
 ---
 
-## 9. Acknowledgements
+## 08. Research Considerations
 
-We acknowledge the COIL-D project and the COILD-INDIC-MT organizing committee for providing the shared-task framework, multilingual parallel data, evaluation infrastructure, and opportunity to investigate direct machine translation between Indian languages.
+The experiments highlight several issues relevant to low-resource Indic machine translation:
 
-We also acknowledge the ICON 2026 shared-task organizers and the open-source communities behind PyTorch, Hugging Face Transformers, IndicTrans2, SentencePiece, and SacreBLEU.
+- **Resource imbalance:** Parallel data availability differs across language pairs.
+- **Script diversity:** Tokenization and text normalization must account for different writing systems.
+- **Directional variation:** Translation quality may differ between the two directions of the same language pair.
+- **Model initialization:** Training from scratch and adapting pretrained models represent different resource assumptions.
+- **Candidate diversity:** Alternative translation hypotheses can provide useful choices during candidate-level selection.
+- **Computational constraints:** Training and inference configurations must account for available hardware resources.
+
+These considerations motivate evaluating each translation direction independently in addition to reporting aggregate performance.
 
 ---
 
-## 10. References and Resources
+## 09. Acknowledgements
 
-- **Official shared-task website:** https://coildsharedtask.github.io/home/
-- **Official task description and dataset information:** https://coildsharedtask.github.io/home/
-- **Official results and rankings:** https://coildsharedtask.github.io/home/
-- **IndicTrans2:** https://github.com/AI4Bharat/IndicTrans2
-- **NLLB:** https://github.com/facebookresearch/fairseq/tree/nllb
+We thank the COILD-INDIC-MT organizing committee and the ICON 2026 organizers for providing the shared-task framework, parallel translation resources, and evaluation infrastructure.
+
+We acknowledge the open-source communities and contributors behind PyTorch, Hugging Face Transformers, IndicTrans2, SentencePiece, and SacreBLEU, whose tools supported the development and evaluation of these systems.
+
+---
+
+## 10. References and Further Reading
+
+1. [COILD-INDIC-MT 2026: Official Shared Task](https://coildsharedtask.github.io/home/)
+2. [IndicTrans2: AI4Bharat](https://github.com/AI4Bharat/IndicTrans2)
+3. [NLLB: No Language Left Behind](https://github.com/facebookresearch/fairseq/tree/nllb)
 
 ---
 
 ## Citation
 
-If you use this implementation or refer to the TokenX system, please cite the system description paper:
+For reference to the TokenX shared-task system, cite the corresponding system description paper:
 
-**TokenX: Neural Machine Translation for Low-Resource Indian Languages.** COILD-INDIC-MT 2026 Shared Task at ICON 2026. Paper ID 508.
+**TokenX.** *Neural Machine Translation for Low-Resource Indian Languages.* COILD-INDIC-MT 2026 Shared Task, ICON 2026. Paper ID: 508.
 
-For the complete publication details, please refer to the accepted-paper listing on the [official shared-task website](https://coildsharedtask.github.io/home/).
+Please consult the official shared-task website for the final publication details.
 
 ---
 
-**Repository:** https://github.com/rachanabn20/COILD-Indic-MT-2026  
-**Shared Task:** COILD-INDIC-MT 2026  
-**Team:** TokenX
+## Project Information
+
+| Field | Details |
+|---|---|
+| Project | COILD-INDIC-MT 2026 |
+| Research area | Indic Machine Translation |
+| Shared task | ICON 2026 |
+| Team | TokenX |
+| Primary track | Rank 2 |
+| Open track | Rank 5 |
+| Implementation | Python, PyTorch, Transformers |
+| Main artifact | `coild_pipeline_v2.ipynb` |
+
+**Repository:** [rachanabn20/COILD-Indic-MT-2026](https://github.com/rachanabn20/COILD-Indic-MT-2026)
+
+**Official shared task:** [COILD-INDIC-MT](https://coildsharedtask.github.io/home/)
+
+*Advancing direct translation across Indian languages, one language pair at a time.*
